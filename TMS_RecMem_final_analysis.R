@@ -164,9 +164,9 @@ df_results$Signif <- case_when(
 # for normal change scores it is the t-based CI for the mean change.
 df_table <- df_results %>%
   dplyr::mutate(
-    Baseline = paste0(round(Pre_Mean, 2), " ± ", round(Pre_SD, 2)),
-    Post     = paste0(round(Post_Mean, 2), " ± ", round(Post_SD, 2)),
-    Change   = paste0(round(Change_Mean, 2), " ± ", round(Change_SD, 2)),
+    Baseline = paste0(round(Pre_Mean, 2), " \u00B1 ", round(Pre_SD, 2)),
+    Post     = paste0(round(Post_Mean, 2), " \u00B1 ", round(Post_SD, 2)),
+    Change   = paste0(round(Change_Mean, 2), " \u00B1 ", round(Change_SD, 2)),
     CI       = paste0("[", round(CI_lower, 2), ", ", round(CI_upper, 2), "]"),
     Test_Stat = dplyr::case_when(
       Test_Method == "Paired t-test" ~ paste0("t = ", round(Statistic, 2)),
@@ -189,9 +189,9 @@ ft <- flextable(df_table)
 ft <- set_header_labels(ft,
                         Label = "Measures",
                         N = "N",
-                        Baseline = "Baseline (Mean±SD)",
-                        Post = "Post (Mean±SD)",
-                        Change = "Post-Pre (Mean±SD)",
+                        Baseline = "Baseline (Mean\u00B1SD)",
+                        Post = "Post (Mean\u00B1SD)",
+                        Change = "Post-Pre (Mean\u00B1SD)",
                         CI = "95% CI [lower, upper]",
                         Test_Stat = "Test Statistics",
                         P_val = "P value (FDR adjusted)",
